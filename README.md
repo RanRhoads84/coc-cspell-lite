@@ -97,3 +97,7 @@ npm test           # worker tests (node --test)
 ```
 
 After a rebuild, run `:CocRestart` in Vim.
+
+## License
+
+GPL-2.0-only. See `LICENSE`.

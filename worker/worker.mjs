@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Copyright (C) 2026 RanRhoads84
+
 // Spell-check worker. Runs as a plain Node ESM child process so the current,
 // ESM-only cspell-lib can be used without bundling it into the coc extension.
 // Protocol: parent sends { id, method, params }, worker replies { id, result } or { id, error }.

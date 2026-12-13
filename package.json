@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "description": "Small coc.nvim spell checker built on the current cspell-lib",
   "author": "RanRhoads84",
-  "license": "MIT",
+  "license": "GPL-2.0-only",
   "main": "lib/index.js",
   "keywords": [
     "coc.nvim",
