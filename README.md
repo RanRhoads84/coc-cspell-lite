@@ -22,8 +22,8 @@ coc-spell-checker, which is pinned to a 2019 copy of the VS Code spell checker.
 ## Install (local, no npm account needed)
 
 ```bash
-git clone https://github.com/RanRhoads84/coc-cspell-lite.git ~/.vim/plugged/coc-cspell-lite
-cd ~/.vim/plugged/coc-cspell-lite
+git clone https://github.com/RanRhoads84/coc-cspell-lite.git ~/.config/vim/plugged/coc-cspell-lite
+cd ~/.config/vim/plugged/coc-cspell-lite
 npm install
 npm run build
 ```
@@ -31,7 +31,7 @@ npm run build
 Then in your Vim config (after coc.nvim is loaded):
 
 ```vim
-set runtimepath^=~/.vim/plugged/coc-cspell-lite
+set runtimepath^=~/.config/vim/plugged/coc-cspell-lite
 nmap z= <Plug>(coc-cspell-suggest)
 ```
 
