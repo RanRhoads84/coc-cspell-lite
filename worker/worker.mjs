@@ -52,6 +52,8 @@ function buildSettings(cfg, languageId, isProse) {
     ignoreWords: cfg.ignoreWords || [],
     minWordLength: cfg.minWordLength ?? 4,
     numSuggestions: cfg.numSuggestions ?? 8,
+    dictionaries: cfg.dictionaries || [],
+    dictionaryDefinitions: (cfg.dictionaryDefinitions || []).map((d) => ({ name: d.name, path: d.path })),
   };
   if (!isProse && cfg.codeScope && cfg.codeScope !== 'all') {
     settings.includeRegExpList = includePatterns(languageId, cfg.codeScope);

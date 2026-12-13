@@ -1,17 +1,26 @@
 {
   "name": "coc-cspell-lite",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Small coc.nvim spell checker built on the current cspell-lib",
   "author": "RanRhoads84",
   "license": "MIT",
   "main": "lib/index.js",
-  "keywords": ["coc.nvim", "spell", "cspell"],
+  "keywords": [
+    "coc.nvim",
+    "spell",
+    "cspell"
+  ],
   "engines": {
     "coc": "^0.0.82",
     "node": ">=22.18.0"
   },
-  "activationEvents": ["*"],
-  "files": ["lib", "worker"],
+  "activationEvents": [
+    "*"
+  ],
+  "files": [
+    "lib",
+    "worker"
+  ],
   "scripts": {
     "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node22 --external:coc.nvim --outfile=lib/index.js",
     "watch": "npm run build -- --watch",
@@ -29,10 +38,22 @@
   },
   "contributes": {
     "commands": [
-      { "command": "cspellLite.suggest", "title": "Show spelling suggestions for the word under the cursor" },
-      { "command": "cspellLite.addWord", "title": "Add the word under the cursor to your dictionary" },
-      { "command": "cspellLite.toggleBuffer", "title": "Turn spell checking on or off for this buffer" },
-      { "command": "cspellLite.recheck", "title": "Re-check all open buffers" }
+      {
+        "command": "cspellLite.suggest",
+        "title": "Show spelling suggestions for the word under the cursor"
+      },
+      {
+        "command": "cspellLite.addWord",
+        "title": "Add the word under the cursor to your dictionary"
+      },
+      {
+        "command": "cspellLite.toggleBuffer",
+        "title": "Turn spell checking on or off for this buffer"
+      },
+      {
+        "command": "cspellLite.recheck",
+        "title": "Re-check all open buffers"
+      }
     ],
     "configuration": {
       "type": "object",
@@ -45,19 +66,37 @@
         },
         "cspellLite.enableFiletypes": {
           "type": "array",
-          "items": { "type": "string" },
-          "default": ["*"],
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "*"
+          ],
           "description": "Vim filetypes to check. \"*\" = all, \"name\" = turn one on, \"!name\" = turn one off. Later entries win. Example: [\"*\", \"!json\", \"!html\"]."
         },
         "cspellLite.proseFiletypes": {
           "type": "array",
-          "items": { "type": "string" },
-          "default": ["markdown", "text", "gitcommit", "mail", "rst", "tex", "plaintext"],
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "markdown",
+            "text",
+            "gitcommit",
+            "mail",
+            "rst",
+            "tex",
+            "plaintext"
+          ],
           "description": "Filetypes treated as writing: the whole file is checked regardless of codeScope."
         },
         "cspellLite.codeScope": {
           "type": "string",
-          "enum": ["all", "commentsAndStrings", "commentsOnly"],
+          "enum": [
+            "all",
+            "commentsAndStrings",
+            "commentsOnly"
+          ],
           "default": "commentsAndStrings",
           "description": "What to check in code files (anything not in proseFiletypes)."
         },
@@ -68,13 +107,17 @@
         },
         "cspellLite.words": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "default": [],
           "description": "Your personal dictionary. The add-word command writes here."
         },
         "cspellLite.ignoreWords": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "default": [],
           "description": "Words that are never flagged and never suggested."
         },
@@ -90,7 +133,12 @@
         },
         "cspellLite.diagnosticLevel": {
           "type": "string",
-          "enum": ["Error", "Warning", "Information", "Hint"],
+          "enum": [
+            "Error",
+            "Warning",
+            "Information",
+            "Hint"
+          ],
           "default": "Information",
           "description": "Severity used for spelling diagnostics."
         },
@@ -108,6 +156,34 @@
           "type": "boolean",
           "default": true,
           "description": "Also read cspell.json / .cspell.json files found in the project."
+        },
+        "cspellLite.dictionaries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra dictionaries to use in every checked file. Bundled names include python, rust, cpp, html, css, typescript, lua, docker, bash, node, npm, softwareTerms, companies, fullstack. Names from dictionaryDefinitions work too."
+        },
+        "cspellLite.dictionaryDefinitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "path"
+            ]
+          },
+          "default": [],
+          "description": "Your own word-list files (plain text, one word per line, or .txt.gz). ~ and $VARS are expanded. Add the name to cspellLite.dictionaries to use it."
         }
       }
     }

@@ -61,4 +61,15 @@ test('suggestions', async () => {
   assert.ok(s.length <= 8);
 });
 
+test('extra and custom dictionaries', async () => {
+  const fs = await import('node:fs');
+  fs.writeFileSync('/tmp/cspell-lite-mywords.txt', 'zorbleflux\n');
+  const md = `I ran nproc and the zorbleflux tool.\n`;
+  const plain = await call('check', { uri: 'file:///t.md', text: md, languageId: 'markdown', isProse: true, config: base });
+  assert.ok(words(plain).includes('zorbleflux'));
+  const extra = await call('check', { uri: 'file:///t.md', text: md, languageId: 'markdown', isProse: true,
+    config: { ...base, dictionaries: ['bash', 'mine'], dictionaryDefinitions: [{ name: 'mine', path: '/tmp/cspell-lite-mywords.txt' }] } });
+  assert.deepEqual(words(extra), []);
+});
+
 test.after(() => proc.kill());

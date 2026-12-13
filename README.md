@@ -58,6 +58,8 @@ If you had coc-spell-checker installed, remove it first so the two don't both ru
 | `cspellLite.checkDelay` | `400` | ms after typing stops |
 | `cspellLite.maxFileSizeKb` | `500` | Skip bigger files |
 | `cspellLite.useProjectConfig` | `true` | Also read `cspell.json` files in the project |
+| `cspellLite.dictionaries` | `[]` | Extra dictionaries for every checked file, e.g. `["softwareTerms", "bash", "lua"]` |
+| `cspellLite.dictionaryDefinitions` | `[]` | Your own word-list files: `[{"name": "mine", "path": "~/words.txt"}]`, then add `"mine"` to `dictionaries` |
 
 Example:
 

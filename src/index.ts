@@ -48,6 +48,8 @@ interface Config {
   checkDelay: number;
   maxFileSizeKb: number;
   useProjectConfig: boolean;
+  dictionaries: string[];
+  dictionaryDefinitions: { name: string; path: string }[];
 }
 
 function getConfig(): Config {
@@ -66,6 +68,11 @@ function getConfig(): Config {
     checkDelay: c.get('checkDelay', 400),
     maxFileSizeKb: c.get('maxFileSizeKb', 500),
     useProjectConfig: c.get('useProjectConfig', true),
+    dictionaries: c.get('dictionaries', []),
+    dictionaryDefinitions: (c.get('dictionaryDefinitions', []) as { name: string; path: string }[]).map((d) => ({
+      name: d.name,
+      path: workspace.expand(d.path),
+    })),
   };
 }
 
