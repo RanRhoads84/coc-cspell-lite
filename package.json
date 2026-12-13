@@ -1,0 +1,115 @@
+{
+  "name": "coc-cspell-lite",
+  "version": "0.1.0",
+  "description": "Small coc.nvim spell checker built on the current cspell-lib",
+  "author": "RanRhoads84",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "keywords": ["coc.nvim", "spell", "cspell"],
+  "engines": {
+    "coc": "^0.0.82",
+    "node": ">=22.18.0"
+  },
+  "activationEvents": ["*"],
+  "files": ["lib", "worker"],
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node22 --external:coc.nvim --outfile=lib/index.js",
+    "watch": "npm run build -- --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "cspell-lib": "^10.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "coc.nvim": "0.0.83-next.24",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "cspellLite.suggest", "title": "Show spelling suggestions for the word under the cursor" },
+      { "command": "cspellLite.addWord", "title": "Add the word under the cursor to your dictionary" },
+      { "command": "cspellLite.toggleBuffer", "title": "Turn spell checking on or off for this buffer" },
+      { "command": "cspellLite.recheck", "title": "Re-check all open buffers" }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "cspell-lite",
+      "properties": {
+        "cspellLite.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Turn the spell checker on or off."
+        },
+        "cspellLite.enableFiletypes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["*"],
+          "description": "Vim filetypes to check. \"*\" = all, \"name\" = turn one on, \"!name\" = turn one off. Later entries win. Example: [\"*\", \"!json\", \"!html\"]."
+        },
+        "cspellLite.proseFiletypes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["markdown", "text", "gitcommit", "mail", "rst", "tex", "plaintext"],
+          "description": "Filetypes treated as writing: the whole file is checked regardless of codeScope."
+        },
+        "cspellLite.codeScope": {
+          "type": "string",
+          "enum": ["all", "commentsAndStrings", "commentsOnly"],
+          "default": "commentsAndStrings",
+          "description": "What to check in code files (anything not in proseFiletypes)."
+        },
+        "cspellLite.language": {
+          "type": "string",
+          "default": "en",
+          "description": "Locale, for example \"en\", \"en-US\", \"en-GB\"."
+        },
+        "cspellLite.words": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Your personal dictionary. The add-word command writes here."
+        },
+        "cspellLite.ignoreWords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Words that are never flagged and never suggested."
+        },
+        "cspellLite.minWordLength": {
+          "type": "number",
+          "default": 4,
+          "description": "Words shorter than this are not checked."
+        },
+        "cspellLite.numSuggestions": {
+          "type": "number",
+          "default": 8,
+          "description": "How many suggestions the popup shows."
+        },
+        "cspellLite.diagnosticLevel": {
+          "type": "string",
+          "enum": ["Error", "Warning", "Information", "Hint"],
+          "default": "Information",
+          "description": "Severity used for spelling diagnostics."
+        },
+        "cspellLite.checkDelay": {
+          "type": "number",
+          "default": 400,
+          "description": "Milliseconds to wait after typing stops before checking."
+        },
+        "cspellLite.maxFileSizeKb": {
+          "type": "number",
+          "default": 500,
+          "description": "Skip files larger than this."
+        },
+        "cspellLite.useProjectConfig": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also read cspell.json / .cspell.json files found in the project."
+        }
+      }
+    }
+  }
+}
